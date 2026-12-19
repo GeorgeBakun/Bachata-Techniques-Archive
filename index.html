@@ -19,13 +19,17 @@
 <button class="category" data-category="Повороты">Повороты</button>
 <button class="category" data-category="Связки">Связки</button>
 <button class="category" data-category="Музыкальность">Музыкальность</button>
+<div class="side-divider"></div><p class="side-label">ПО ГОДАМ</p><div id="year-nav" class="year-nav"></div>
+<div class="side-divider"></div><p class="side-label">ПО ГРУППАМ</p><div id="group-nav" class="group-nav"></div>
 </nav><p class="aside-note">Пять направлений.<br>Бесконечно много нюансов.</p></aside>
 <section class="catalog">
 <div class="catalog-head"><div><h2>Каталог <small id="results-count">0</small></h2></div>
 <label class="sort">Сортировка<select id="sort-order"><option value="newest">Сначала новые</option><option value="oldest">Сначала старые</option></select></label></div>
 <div class="toolbar"><div class="search-wrap"><p class="search-hint">При введении названия движения (например, «мадрид») в каталоге показываются только клипы с его упоминанием в названии/описании</p><span class="search-arrow" aria-hidden="true"></span><label class="search">⌕ <input id="search-input" type="search" placeholder="Найти технику или урок..."><kbd>/</kbd></label></div>
 <div class="filters"><select id="level-filter" aria-label="Уровень"><option value="">Любой уровень</option><option>Начинающий</option><option>Средний</option><option>Продвинутый</option></select>
-<select id="format-filter" aria-label="Тип исполнения"><option value="">Любой формат</option><option>Соло</option><option>В паре</option><option>Универсальный</option></select><button id="reset-filters">Сбросить</button></div></div>
+<select id="format-filter" aria-label="Тип исполнения"><option value="">Любой формат</option><option>Соло</option><option>В паре</option><option>Универсальный</option></select>
+<select id="month-filter" aria-label="Месяц"><option value="">Любой месяц</option></select>
+<select id="group-filter" aria-label="Группа"><option value="">Любая группа</option><option value="Д-К вт/пт">Д-К вт/пт</option><option value="Д-К сб">Д-К сб</option></select><button id="reset-filters">Сбросить</button></div></div>
 <div id="video-grid" class="grid" aria-live="polite"></div>
 <div id="empty-state" class="empty"><div>〰</div><h3 id="empty-title">Архив готов к первым урокам</h3><p id="empty-copy">Добавь первый ролик в файл <code>videos.json</code> в репозитории GitHub — он появится здесь после обновления сайта.</p></div>
 <p class="motto">— Движение запоминается через практику —</p>
