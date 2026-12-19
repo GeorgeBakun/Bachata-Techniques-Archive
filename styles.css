@@ -128,3 +128,36 @@ html,body{width:100%;max-width:100%;overflow-x:clip}
   #group-nav .side-group:first-child{margin-top:0!important}
   .side-label{margin-bottom:0!important}
 }
+
+/* На мобильных заголовок и соответствующие фильтры стоят в одной строке */
+@media(max-width:850px){
+  .side-filter-row{
+    display:flex;
+    align-items:flex-start;
+    flex-wrap:nowrap;
+    gap:8px;
+    width:100%;
+    margin:0;
+    padding:0;
+  }
+  .side-filter-row>.side-label{
+    flex:0 0 82px;
+    width:82px;
+    margin:10px 0 0!important;
+    padding:0;
+    line-height:1.2;
+  }
+  .side-filter-row>.year-nav,
+  .side-filter-row>.group-nav{
+    display:flex;
+    flex:1 1 auto;
+    flex-wrap:wrap;
+    align-items:flex-start;
+    gap:5px;
+    min-width:0;
+    margin:0!important;
+    padding:0!important;
+  }
+  .side-filter-row .year-section{margin:0;min-width:78px}
+  .side-filter-row .side-group{margin:0}
+}
