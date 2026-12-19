@@ -6,7 +6,7 @@ const MONTHS_RU=["январь","февраль","март","апрель","ма
 function monthKey(v){return typeof v.lessonDate==="string"?v.lessonDate.slice(0,7):""}
 function monthLabel(key){const [y,m]=key.split("-");return `${MONTHS_RU[Number(m)-1]||m}-${y}`}
 function groupFor(v){if(!v.lessonDate)return "";const d=new Date(v.lessonDate+"T00:00:00").getDay();return d===2||d===5?"Д-К вт/пт":d===6?"Д-К сб":""}
-function allMonthKeys(){const keys=new Set(videos.map(monthKey).filter(k=>/^\d{4}-\d{2}$/.test(k)));keys.add("2025-01");keys.add("2026-01");return [...keys].sort().reverse()}
+function allMonthKeys(){const keys=new Set(videos.map(monthKey).filter(k=>/^\d{4}-\d{2}$/.test(k)));return [...keys].sort().reverse()}
 function buildMonthOptions(){const current=el.month.value;el.month.replaceChildren(new Option("Любой месяц",""),...allMonthKeys().map(k=>new Option(monthLabel(k),k)));el.month.value=current}
 function buildSideFilters(){
  const keys=allMonthKeys();el.years.replaceChildren();
