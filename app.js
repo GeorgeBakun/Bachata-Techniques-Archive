@@ -10,7 +10,7 @@ function allMonthKeys(){const keys=new Set(videos.map(monthKey).filter(k=>/^\d{4
 function buildMonthOptions(){const current=el.month.value;el.month.replaceChildren(new Option("Любой месяц",""),...allMonthKeys().map(k=>new Option(monthLabel(k),k)));el.month.value=current}
 function buildSideFilters(){
  const keys=allMonthKeys();el.years.replaceChildren();
- const years=[...new Set(keys.map(k=>k.slice(0,4)))].sort().reverse();
+ const years=[...new Set([...keys.map(k=>k.slice(0,4)),"2027"])].sort().reverse();
  years.forEach(year=>{const details=document.createElement("details");details.className="year-section";const summary=document.createElement("summary");summary.textContent=year;details.append(summary);const list=document.createElement("div");list.className="year-months";keys.filter(k=>k.startsWith(year+"-")).forEach(k=>{const b=document.createElement("button");b.type="button";b.className="month-link";b.dataset.month=k;b.textContent=monthLabel(k);if(selectedMonth===k)b.classList.add("active");list.append(b)});details.append(list);el.years.append(details)});
  el.groups.replaceChildren();GROUPS.forEach(g=>{const b=document.createElement("button");b.type="button";b.className="category side-group";b.dataset.group=g;b.textContent="Группа "+g;if(selectedGroup===g)b.classList.add("active");const count=document.createElement("span");count.textContent=videos.filter(v=>groupFor(v)===g).length;b.append(count);el.groups.append(b)});
 }
