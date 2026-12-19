@@ -120,3 +120,11 @@ html,body{width:100%;max-width:100%;overflow-x:clip}
   .year-section summary{padding:11px 12px}
   .year-months{padding-top:2px;padding-bottom:4px}
 }
+
+/* Убираем верхний отступ у навигационных списков под заголовками */
+@media(max-width:850px){
+  #year-nav,#group-nav{margin-top:0!important;padding-top:0!important}
+  #year-nav .year-section:first-child,
+  #group-nav .side-group:first-child{margin-top:0!important}
+  .side-label{margin-bottom:0!important}
+}
